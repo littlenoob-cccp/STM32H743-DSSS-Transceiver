@@ -2,6 +2,8 @@
 
 2026 年盟升杯竞赛高年级组 F 题。系统采用两块 STM32H743ZIT6，分别构建 1 Mcps 直接序列扩频发射终端和数字同步接收终端，支持 4 MHz 定频载波、±5 kHz 正弦变频、本地已知伪码同步以及载波自动恢复。
 
+[竞赛原题 PDF](docs/problem-statement.pdf) · [设计报告 PDF](docs/design-report.pdf)
+
 ![系统总体结构](docs/figures/system.png)
 
 ## 系统设计
@@ -191,6 +193,7 @@ pwsh -File tools/test-host.ps1
 | [`docs/figures`](docs/figures) | 系统框图、频谱、软件流程及详细电路原理图 |
 | [`docs/design-report.pdf`](docs/design-report.pdf) | 盟升杯完整报告，含电路图和重要源程序附录 |
 | [`docs/design-report.docx`](docs/design-report.docx) | 可编辑 Word 报告 |
+| [`docs/problem-statement.pdf`](docs/problem-statement.pdf) | 2026 年盟升杯 F 题原始题目及伪码附件 |
 | [`prebuilt`](prebuilt) | TX/RX Release 固件及校验值 |
 
 接收端的连续码时钟及动态载波跟踪实现参考 GNSS-SDR、GNU Radio 和 PocketSDR 的同步环思路。STM32 HAL、CMSIS 和 USB 驱动的版权及许可信息保留在各源码目录中。
