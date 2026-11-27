@@ -46,7 +46,7 @@ f_A(t)=4\times10^6+5\times10^3\sin(0.2t)\ \mathrm{Hz}
 DDS 的频率控制字为：
 
 ```math
-\mathrm{FTW}=\operatorname{round}\!\left(\frac{2^N f_{\mathrm{out}}}{f_{\mathrm{clk}}}\right),\qquad
+\mathrm{FTW}=\mathrm{round}\left(\frac{2^N f_{\mathrm{out}}}{f_{\mathrm{clk}}}\right),\qquad
 \Delta f=\frac{f_{\mathrm{clk}}}{2^N}
 ```
 
@@ -68,7 +68,7 @@ x^2(t)=\frac{U_C^2}{2}\bigl[1+\cos(2\theta(t))\bigr]
 
 ```math
 R(\tau)=\sum_n z_n\,d(n-\tau),\qquad
-\hat{\tau}=\operatorname*{arg\,max}_{\tau}|R(\tau)|^2
+\hat{\tau}=\mathrm{arg\,max}_{\tau}|R(\tau)|^2
 ```
 
 捕获后采用局部相关及抛物线插值跟踪码相位。B′ 由本地 ROM 码表输出，相关峰只用于同步本地时间基准。
@@ -79,7 +79,7 @@ R(\tau)=\sum_n z_n\,d(n-\tau),\qquad
 
 ```math
 P_{\mathrm{cmd}}=\widehat P+\Delta P,\qquad
-\Delta P=\operatorname{clip}\!\left(\frac{e_f\widehat P}{f_{\mathrm{TIM}}T_{\mathrm{corr}}},-L,L\right)
+\Delta P=\mathrm{clip}\left(\frac{e_f\widehat P}{f_{\mathrm{TIM}}T_{\mathrm{corr}}},-L,L\right)
 ```
 
 其中 $e_f$ 是滤波并扣除死区后的相位误差（计数），$f_{\mathrm{TIM}}=200\,\mathrm{MHz}$，$T_{\mathrm{corr}}$ 为相位修正时间常数，$L$ 为周期校正限值。稳态相位误差死区为 3 ns，每个完整码周期的校正量限制在 ±0.18 个 5 ns 计数；持续相位偏离时切换至 100 ms 短窗。TIM2 与 TIM3 配合 DMA 直接输出 PF10，校准相对延迟目标为 +100 ns。
@@ -89,7 +89,7 @@ P_{\mathrm{cmd}}=\widehat P+\Delta P,\qquad
 对齐的本地已知码移除扩频信号的 180° 翻转。相关复相角给出输入载波相位，AD9834 的 S1 边沿由接收端 TIM2 输入捕获，形成闭环反馈。
 
 ```math
-e_\phi=\operatorname{wrap}(\hat\theta_{\mathrm{in}}-\hat\theta_{\mathrm{DDS}}),\qquad
+e_\phi=\mathrm{wrap}(\hat\theta_{\mathrm{in}}-\hat\theta_{\mathrm{DDS}}),\qquad
 f_{\mathrm{cmd}}=f_{\mathrm{base}}+K_pe_\phi+K_i\int e_\phi\,dt
 ```
 
@@ -97,7 +97,7 @@ f_{\mathrm{cmd}}=f_{\mathrm{base}}+K_pe_\phi+K_i\int e_\phi\,dt
 
 ```math
 \begin{aligned}
-\varphi(t+\Delta t)&=\varphi(t)+f(t)\Delta t+\tfrac12 a(t)\Delta t^2,\\
+\varphi(t+\Delta t)&=\varphi(t)+f(t)\Delta t+\frac{1}{2}a(t)\Delta t^2,\\
 f(t+\Delta t)&=f(t)+a(t)\Delta t.
 \end{aligned}
 ```
