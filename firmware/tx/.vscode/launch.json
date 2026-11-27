@@ -1,0 +1,43 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "H743 TX - ST-Link",
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "Check ST-Link Port",
+            "preBuild": "",
+            "program": "${workspaceFolder}/build/Debug/H743_AD9959_TX.elf",
+            "gdb": "${env:STM32_CUBECLT}/GNU-tools-for-STM32/bin/arm-none-eabi-gdb.exe",
+            "deviceName": "STM32H743ZI",
+            "deviceCore": "Cortex-M7",
+            "serverExe": "ST-LINK_gdbserver.exe",
+            "serverCubeProgPath": "${env:STM32_CUBECLT}/STM32CubeProgrammer/bin",
+            "serverHost": "127.0.0.1",
+            "serverPort": "42430",
+            "serverShared": false,
+            "serverSemihosting": {
+                "enabled": false,
+                "mode": "console",
+                "port": "42432"
+            },
+            "runEntry": "main",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/build/Debug/H743_AD9959_TX.elf"
+                }
+            ],
+            "verbose": false,
+            "logFile": "${workspaceFolder}/build/gdbClient_log.txt",
+            "serverLogFile": "${workspaceFolder}/build/stlinkgdbserver_log.txt",
+            "openGdbConsole": false,
+            "serverCwd": "${env:STM32_CUBECLT}/STLink-gdb-server/bin",
+            "serverRtos": {
+                "enabled": false,
+                "port": "42434",
+                "driver": "freertos"
+            }
+        }
+    ]
+}

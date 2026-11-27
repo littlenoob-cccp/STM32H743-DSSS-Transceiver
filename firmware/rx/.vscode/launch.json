@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "H743 RX - ST-Link (receiver only)", "type": "stlinkgdbtarget", "request": "launch",
+      "cwd": "${workspaceFolder}", "preLaunchTask": "Check RX ST-Link Ports", "preBuild": "",
+      "program": "${workspaceFolder}/build/Debug/H743_AD9226_RX.elf",
+      "gdb": "${env:STM32_CUBECLT}/GNU-tools-for-STM32/bin/arm-none-eabi-gdb.exe",
+      "deviceName": "STM32H743ZI", "deviceCore": "Cortex-M7",
+      "serverExe": "ST-LINK_gdbserver.exe", "serverCubeProgPath": "${env:STM32_CUBECLT}/STM32CubeProgrammer/bin",
+      "serverCwd": "${env:STM32_CUBECLT}/STLink-gdb-server/bin",
+      "serverHost": "127.0.0.1", "serverPort": "42440", "serverShared": false,
+      "serverSemihosting": {"enabled": false, "mode": "console", "port": "42442"},
+      "serverRtos": {"enabled": false, "port": "42444", "driver": "freertos"},
+      "runEntry": "main", "imagesAndSymbols": [{"imageFileName": "${workspaceFolder}/build/Debug/H743_AD9226_RX.elf"}],
+      "verbose": false, "openGdbConsole": false,
+      "logFile": "${workspaceFolder}/build/gdbClient_log.txt", "serverLogFile": "${workspaceFolder}/build/stlinkgdbserver_log.txt"
+    }
+  ]
+}

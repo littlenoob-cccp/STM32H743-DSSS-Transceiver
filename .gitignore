@@ -1,0 +1,13 @@
+**/build/
+**/.settings/
+**/mx.scratch/
+**/CMakeUserPresets.json
+*.log
+*.user
+*.elf
+*.map
+*.obj
+*.o
+*.exe
+__pycache__/
+~$*.docx
